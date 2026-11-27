@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kascade catalog and briefing recipe",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "title", "scenario_ids", "teams", "seed", "assistance", "planning_budget_usd", "ttl_hours", "mutation_scope"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "title": {"type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[^\\u0000-\\u001f]+$"},
+    "scenario_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 4, "uniqueItems": true},
+    "teams": {"type": "integer", "minimum": 1, "maximum": 8},
+    "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+    "assistance": {"enum": ["guided", "minimal", "none"]},
+    "planning_budget_usd": {"type": "number", "minimum": 0.01, "maximum": 100, "multipleOf": 0.01},
+    "ttl_hours": {"type": "integer", "minimum": 1, "maximum": 24},
+    "mutation_scope": {"const": "catalog-and-briefing"}
+  },
+  "$comment": "The compiler additionally enforces OCI/AWS catalog membership, printable title, and at least one cent per planned run. No cloud credentials, code, policies or execution are accepted."
+}

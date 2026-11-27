@@ -1,0 +1,42 @@
+# Terraform
+**/*.tfstate
+**/*.tfstate.*
+**/.terraform/
+**/.terraform.lock.hcl
+**/*.tfplan
+
+# Node
+**/node_modules/
+**/build/
+**/dist/
+**/.env.local
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/*.egg-info/
+**/venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+*.pem
+*.key
+**/terraform.tfvars
+!terraform.tfvars.example
+
+# OCIGoat local range values (real OCIDs/paths must never be committed)
+**/ocigoat-range.local.tfvars
+
+# Per-run baselines, cloud state, targets, credentials and evidence
+/.ranges/
+
+# Local browser captures and research notes
+/.interceptor-research/
