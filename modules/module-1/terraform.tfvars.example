@@ -1,0 +1,28 @@
+# OCIGOAT Module 1 — Terraform Variables
+# Copy this file to terraform.tfvars and fill in your values.
+
+# ─── Required — OCI Authentication ───────────────────────────────────────────
+
+tenancy_ocid      = "ocid1.tenancy.oc1..aaaaaaaareplacewithyourtenancyocid"
+user_ocid         = "ocid1.user.oc1..aaaaaaaareplacewithyouruserocid"
+fingerprint       = "aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99"
+private_key_path  = "~/.oci/oci_api_key.pem"
+region            = "us-ashburn-1"
+compartment_ocid  = "ocid1.compartment.oc1..aaaaaaaareplacewithyourcompartmentocid"
+
+# ─── Required — SSH Key ─────────────────────────────────────────────────────
+
+ssh_public_key    = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC7... your-key-here"
+
+# ─── Optional — Defaults ─────────────────────────────────────────────────────
+
+# prefix            = "ocigoat"
+# vcn_cidr          = "192.168.0.0/16"
+# subnet_cidr       = "192.168.0.0/24"
+# jwt_secret        = "T2BYL6#]zc>Byuzu"
+# availability_domain = 1
+# instance_shape    = "VM.Standard.E2.1.Micro"
+# instance_image_id = ""   # Leave empty to auto-select latest Oracle Linux 8
+
+frontend_image = "REGION.ocir.io/YOUR_NAMESPACE/ocigoat-frontend:v1"
+backend_image = "REGION.ocir.io/YOUR_NAMESPACE/ocigoat-backend:v1"

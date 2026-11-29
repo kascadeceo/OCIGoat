@@ -1,0 +1,74 @@
+[
+  {
+    "id": "post-001",
+    "title": "Welcome to OCIGOAT Blog",
+    "author": "admin@ocigoat.local",
+    "content": "<p>Welcome to the OCIGOAT blog! This is a deliberately vulnerable application for security training.</p><script>alert('XSS in post content!')</script>",
+    "status": "published",
+    "image": "/static/images/welcome.jpg",
+    "date": "2026-01-15T10:00:00Z"
+  },
+  {
+    "id": "post-002",
+    "title": "OCI Functions Best Practices",
+    "author": "alice@example.com",
+    "content": "<p>When using OCI Functions, always follow the principle of least privilege. Avoid wildcard IAM policies.</p>",
+    "status": "published",
+    "image": "/static/images/functions.jpg",
+    "date": "2026-01-20T14:30:00Z"
+  },
+  {
+    "id": "post-003",
+    "title": "Understanding OCI IAM",
+    "author": "bob@example.com",
+    "content": "<p>OCI IAM uses dynamic groups and policies to control access. Dynamic groups match resources (like functions and instances) rather than users.</p>",
+    "status": "published",
+    "image": "/static/images/iam.jpg",
+    "date": "2026-02-01T09:15:00Z"
+  },
+  {
+    "id": "post-004",
+    "title": "NoSQL Database on OCI",
+    "author": "alice@example.com",
+    "content": "<p>OCI NoSQL Database provides a fully managed, serverless NoSQL datastore. Tables are defined with DDL statements.</p>",
+    "status": "published",
+    "image": "/static/images/nosql.jpg",
+    "date": "2026-02-10T16:45:00Z"
+  },
+  {
+    "id": "post-005",
+    "title": "Object Storage Security",
+    "author": "diana@example.com",
+    "content": "<p>Object Storage buckets should never be publicly accessible unless explicitly required. Pre-authenticated requests should have short expiry times.</p>",
+    "status": "published",
+    "image": "/static/images/storage.jpg",
+    "date": "2026-02-15T11:00:00Z"
+  },
+  {
+    "id": "post-006",
+    "title": "API Gateway Configuration",
+    "author": "bob@example.com",
+    "content": "<p>Always configure authentication on API Gateway routes. Leaving routes unauthenticated exposes your backend to abuse.</p>",
+    "status": "published",
+    "image": "/static/images/apigw.jpg",
+    "date": "2026-03-01T08:30:00Z"
+  },
+  {
+    "id": "post-007",
+    "title": "Draft: Security Audit Findings",
+    "author": "admin@ocigoat.local",
+    "content": "<p>DRAFT - Internal security audit findings. Key secrets found in: <img src=x onerror=alert(document.cookie) /> function environment variables, Object Storage buckets, and instance metadata.</p>",
+    "status": "draft",
+    "image": "/static/images/audit.jpg",
+    "date": "2026-03-10T13:20:00Z"
+  },
+  {
+    "id": "post-008",
+    "title": "Compute Instance Hardening",
+    "author": "diana@example.com",
+    "content": "<p>Compute instances should restrict SSH access to known IP ranges. Using instance principals with over-privileged policies creates a privilege escalation path.</p>",
+    "status": "published",
+    "image": "/static/images/compute.jpg",
+    "date": "2026-03-15T15:00:00Z"
+  }
+]

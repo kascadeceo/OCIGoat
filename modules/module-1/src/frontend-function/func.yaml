@@ -1,0 +1,8 @@
+schema_version: 20180708
+name: blog-frontend
+version: 0.0.1
+runtime: python
+runtime_version: "3.11"
+entrypoint: fdk /function/func.py handler
+memory: 256
+timeout: 30

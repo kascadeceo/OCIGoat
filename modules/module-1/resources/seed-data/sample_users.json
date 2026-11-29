@@ -1,0 +1,42 @@
+[
+  {
+    "email": "alice@example.com",
+    "password": "$2b$10$placeholder_bcrypt_hash_alice",
+    "name": "Alice Johnson",
+    "id": "user-001",
+    "role": "user",
+    "banned": "false"
+  },
+  {
+    "email": "bob@example.com",
+    "password": "$2b$10$placeholder_bcrypt_hash_bob",
+    "name": "Bob Smith",
+    "id": "user-002",
+    "role": "user",
+    "banned": "false"
+  },
+  {
+    "email": "charlie@example.com",
+    "password": "$2b$10$placeholder_bcrypt_hash_charlie",
+    "name": "Charlie Brown",
+    "id": "user-003",
+    "role": "user",
+    "banned": "true"
+  },
+  {
+    "email": "diana@example.com",
+    "password": "$2b$10$placeholder_bcrypt_hash_diana",
+    "name": "Diana Prince",
+    "id": "user-004",
+    "role": "user",
+    "banned": "false"
+  },
+  {
+    "email": "eve@example.com",
+    "password": "$2b$10$placeholder_bcrypt_hash_eve",
+    "name": "Eve Williams",
+    "id": "user-005",
+    "role": "user",
+    "banned": "false"
+  }
+]

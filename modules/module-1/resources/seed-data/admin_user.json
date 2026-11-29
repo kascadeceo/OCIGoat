@@ -1,0 +1,8 @@
+{
+  "email": "admin@ocigoat.local",
+  "password": "admin123",
+  "name": "OCIGOAT Admin",
+  "role": "admin",
+  "note": "These are the admin credentials for attack scenarios. The password is bcrypt-hashed in the database but shown in plaintext here for reference.",
+  "attack_use": "Use these credentials to log in as admin after seeding. Demonstrates hardcoded/known credentials vulnerability."
+}

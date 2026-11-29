@@ -1,0 +1,33 @@
+name: Manual module-2 apply
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type deploy module-2; creates costs or removes lab data'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: ocigoat-module-2
+  cancel-in-progress: false
+jobs:
+  lab:
+    environment: ocigoat-lab
+    runs-on: [self-hosted, ocigoat-lab]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run on the dedicated private lab runner
+        env:
+          OCIGOAT_CONFIRM: ${{ inputs.confirm }}
+          OCIGOAT_TFVARS_JSON: ${{ secrets.MODULE2_TFVARS_JSON }}
+          OCIGOAT_CI_PRIVATE_DIR: ${{ vars.OCIGOAT_CI_PRIVATE_DIR }}
+          TF_HTTP_ADDRESS: ${{ secrets.MODULE2_TF_HTTP_ADDRESS }}
+          TF_HTTP_LOCK_ADDRESS: ${{ secrets.MODULE2_TF_HTTP_LOCK_ADDRESS }}
+          TF_HTTP_UNLOCK_ADDRESS: ${{ secrets.MODULE2_TF_HTTP_UNLOCK_ADDRESS }}
+          TF_HTTP_LOCK_METHOD: POST
+          TF_HTTP_UNLOCK_METHOD: DELETE
+          TF_HTTP_USERNAME: ${{ secrets.TF_HTTP_USERNAME }}
+          TF_HTTP_PASSWORD: ${{ secrets.TF_HTTP_PASSWORD }}
+        run: |
+          python3 scripts/ci_lifecycle.py deploy module-2

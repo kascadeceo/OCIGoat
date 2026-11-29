@@ -1,0 +1,15 @@
+{
+  "description": "Minimum OCI IAM policy required to deploy OCIGoat. This policy grants broad resource management permissions within the target compartment and the ability to manage compartments at the tenancy level.",
+  "compartment_scope": "Apply this policy at the COMPARTMENT level (not the tenancy root) to limit blast radius. Replace <compartment> with your OCIGoat compartment OCID or name.",
+  "statements": [
+    "Allow group OCIGoatDeployers to manage all-resources in compartment <compartment>",
+    "Allow group OCIGoatDeployers to manage compartments in tenancy"
+  ],
+  "instructions": {
+    "step_1_create_group": "Navigate to OCI Console → Identity & Security → Domains → <your-domain> → Groups → Create Group. Name it 'OCIGoatDeployers'.",
+    "step_2_add_user": "Select the OCIGoatDeployers group → Add User. Add the user account that will run Terraform deployments.",
+    "step_3_create_policy": "Navigate to Identity & Security → Policies → Create Policy. Select the OCIGoat compartment (NOT the root tenancy). Name it 'OCIGoatDeployPolicy'. Paste the statements from the 'statements' array above, replacing <compartment> with your compartment name.",
+    "step_4_verify": "Run 'oci iam policy list --compartment-id <compartment-ocid>' to confirm the policy is active.",
+    "note": "For production-like least-privilege, replace 'manage all-resources' with specific verb+resource combinations. This broad policy is intentionally permissive for the vulnerable lab environment."
+  }
+}

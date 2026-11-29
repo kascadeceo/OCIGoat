@@ -1,1 +1,1 @@
-"""Kascade range preparation and evidence contracts."""
+"""Public range packaging utilities."""

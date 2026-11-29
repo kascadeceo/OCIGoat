@@ -2,7 +2,6 @@
 **/*.tfstate
 **/*.tfstate.*
 **/.terraform/
-**/.terraform.lock.hcl
 **/*.tfplan
 
 # Node
@@ -32,11 +31,11 @@ Thumbs.db
 **/terraform.tfvars
 !terraform.tfvars.example
 
-# OCIGoat local range values (real OCIDs/paths must never be committed)
-**/ocigoat-range.local.tfvars
-
-# Per-run baselines, cloud state, targets, credentials and evidence
-/.ranges/
-
-# Local browser captures and research notes
-/.interceptor-research/
+.venv/
+.release/
+.ranges/
+**/*.log
+**/ci-backend.tf
+**/.env
+/modules/module-1/resources/s3/production/*
+!/modules/module-1/resources/s3/production/.gitkeep
